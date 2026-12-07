@@ -47,7 +47,7 @@ function Workspace() {
       <ContentBlock title="Votre mission" icon={<Icon icon={faNoteSticky} />}>
         <TaskInstructions />
       </ContentBlock>
-      <Block title={`Compteur — version ${version.version}`} tutorial="tutorial-counter">
+      <Block title={`Compteur — version ${version.version}`} tutorial="tutorial-counter" fullscreenable>
         <p className="counter__row">
           Reach the target with the buttons:{' '}
           <NumberPicker

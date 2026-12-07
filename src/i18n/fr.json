@@ -56,7 +56,9 @@
     },
     "block": {
       "collapse": "Replier",
-      "expand": "Déplier"
+      "expand": "Déplier",
+      "fullscreen": "Plein écran",
+      "exit_fullscreen": "Quitter le plein écran"
     },
     "number_picker": {
       "decrease": "Diminuer",

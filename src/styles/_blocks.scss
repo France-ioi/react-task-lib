@@ -28,9 +28,16 @@
   text-transform: uppercase;
 }
 
-.fioi-block__icon-button {
+.fioi-block__actions {
+  display: flex;
   position: absolute;
+  z-index: 3;
   top: 8px;
+  right: 10px;
+}
+
+.fioi-block__icon-button {
+  margin-left: 4px;
   padding: 2px 4px;
   border: none;
   background: transparent;
@@ -39,25 +46,59 @@
   cursor: pointer;
 }
 
-.fioi-block__toggle {
-  right: 10px;
+// Fullscreen: the block covers the viewport (the page itself is in browser full screen when allowed).
+.fioi-block--fullscreen {
+  position: fixed;
+  z-index: 1040; // Below modals.
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: auto;
+  border-radius: 0;
+
+  // The body fills the height left by the header: a flex column, so that the content can give
+  // `flex: 1` to what should take the remaining space (e.g. a board fitting the screen).
+  > .fioi-collapse {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  // Explanations: full-width band, text kept at the page width so that it stays easy to read
+  // (and the carousel arrows next to it).
+  .fioi-block__tutorial {
+    background: var(--fioi-primary-light);
+  }
+
+  .fioi-carousel {
+    max-width: var(--fioi-container-width);
+    margin: 0 auto;
+  }
+
+  > .fioi-collapse > .fioi-block__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
 }
 
-.fioi-block__close {
-  right: 10px;
-  z-index: 3;
+.fioi-block-fullscreen-open {
+  overflow: hidden;
 }
 
-.fioi-block__close + .fioi-block__toggle {
-  right: 34px;
-}
-
+// Placed left of the icon buttons: 40px with one of them, 30px more for each other one.
 .fioi-block__tutorial-toggle {
   display: inline-flex;
   position: absolute;
   z-index: 3;
   top: 28px;
-  right: 40px;
+  right: calc(10px + 30px * var(--fioi-block-actions, 1));
   align-items: center;
   justify-content: center;
   padding: 0 14px;

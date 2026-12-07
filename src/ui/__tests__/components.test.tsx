@@ -128,6 +128,15 @@ describe('Tutorial / Carousel', () => {
     }
   });
 
+  it('marks a carousel with only one slide, which has no navigation', () => {
+    const {container, unmount} = renderInTask(<Carousel slides={[<p key="a">A</p>]} />);
+    expect(container.querySelector('.fioi-carousel--single')).not.toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+    unmount();
+    const several = renderInTask(<Carousel slides={[<p key="a">A</p>, <p key="b">B</p>]} />);
+    expect(several.container.querySelector('.fioi-carousel--single')).toBeNull();
+  });
+
   it('Carousel renders nothing without slides', () => {
     expect(renderInTask(<Carousel slides={[]} />).container.innerHTML).toBe('');
   });
@@ -179,6 +188,33 @@ describe('Block', () => {
     fireEvent.click(within(screen.getByRole('dialog')).getByText('Confirmer'));
     expect(onClose).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.queryByRole('dialog', {hidden: true})).toBeNull());
+  });
+
+  it('shows the block in full screen and leaves it with the button or Escape', () => {
+    const {container} = renderInTask(
+      <Block title="Plateau" fullscreenable>
+        <p>Body</p>
+      </Block>,
+    );
+    const section = container.querySelector('.fioi-block')!;
+    fireEvent.click(screen.getByRole('button', {name: 'Plein écran'}));
+    expect(section.classList.contains('fioi-block--fullscreen')).toBe(true);
+    expect(document.body.classList.contains('fioi-block-fullscreen-open')).toBe(true);
+    // No collapsing while in full screen.
+    expect(screen.queryByRole('button', {name: 'Replier'})).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', {name: 'Quitter le plein écran'}));
+    expect(section.classList.contains('fioi-block--fullscreen')).toBe(false);
+    expect(document.body.classList.contains('fioi-block-fullscreen-open')).toBe(false);
+
+    fireEvent.click(screen.getByRole('button', {name: 'Plein écran'}));
+    fireEvent.keyDown(document, {key: 'Escape'});
+    expect(section.classList.contains('fioi-block--fullscreen')).toBe(false);
+  });
+
+  it('has no full screen button by default', () => {
+    renderInTask(<Block title="Plateau" />);
+    expect(screen.queryByRole('button', {name: 'Plein écran'})).toBeNull();
   });
 
   it('ContentBlock renders a titled section', () => {

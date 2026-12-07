@@ -41,7 +41,7 @@ export function Carousel({slides, label}: {slides: ReactNode[]; label?: string})
 
   return (
     <div
-      className="fioi-carousel"
+      className={`fioi-carousel${slides.length === 1 ? ' fioi-carousel--single' : ''}`}
       role="region"
       aria-roledescription="carousel"
       aria-label={label}

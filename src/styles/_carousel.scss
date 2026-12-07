@@ -47,7 +47,21 @@
 }
 
 .fioi-carousel__slide {
-  padding: 20px 100px 60px;
+  padding: 20px 100px 60px; // Bottom: room for the indicators.
+}
+
+// Only one slide: no indicators, same space above and below the text.
+.fioi-carousel--single {
+  .fioi-carousel__slide {
+    padding-bottom: 20px;
+  }
+
+  // The last paragraph or list of the slide (or the slide itself) adds no margin to the padding.
+  .fioi-carousel__slide > :last-child,
+  .fioi-tutorial__slide > :last-child,
+  .fioi-tutorial__slide > :last-child > :last-child {
+    margin-bottom: 0;
+  }
 }
 
 // Slide transition (v3 Bootstrap carousel): the entering slide stays in the flow (it gives the

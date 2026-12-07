@@ -141,7 +141,9 @@ Hooks: `useTaskData<T>()`, `useTaskVersion()`, `useHints()`, `useRequestHint()`,
 `useValidateButton()` (`[status, setStatus]`), `useLevels()`, `useTaskActions()`
 (`validate`, `restart`, `clearFeedback`), `useLibTranslation()`.
 
-Components: `Block` (collapsible white section, optional tutorial and close button),
+Components: `Block` (collapsible white section, optional tutorial, close button and `fullscreenable`
+button showing the block over the whole screen; there, the body is a flex column filling the
+screen height, and `.fioi-block--fullscreen` lets the content give `flex: 1` to what should grow),
 `ContentBlock` (grey section with a green header), `TaskInstructions` (`#instructions` of the page,
 filtered by `data-version`), `HtmlContent`, `Tutorial` / `Carousel`, `HintFeedback`, `TaskBar`,
 `Modal`, `Button`, `Alert`, `Spinner`, `Stars`, `NumberPicker`, `Collapse`, `Icon`

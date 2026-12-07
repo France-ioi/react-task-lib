@@ -56,7 +56,9 @@
     },
     "block": {
       "collapse": "Einklappen",
-      "expand": "Ausklappen"
+      "expand": "Ausklappen",
+      "fullscreen": "Vollbild",
+      "exit_fullscreen": "Vollbild beenden"
     },
     "number_picker": {
       "decrease": "Verringern",
