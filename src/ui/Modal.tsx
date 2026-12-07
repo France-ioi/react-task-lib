@@ -25,8 +25,8 @@ function focusables(root: HTMLElement): HTMLElement[] {
 /**
  * Accessible modal dialog rendered in a portal (no <dialog>: not supported by the target
  * browsers). Focus moves into the dialog (footer button first), Tab stays inside it, Escape and
- * backdrop clicks close it, and focus returns to where it was. It fades in on opening and stays
- * mounted for a short fade-out on closing.
+ * backdrop clicks close it, and focus returns to where it was. The dialog fades in on
+ * opening and stays mounted (with its backdrop) for a short fade-out on closing.
  */
 export function Modal({open, title, onClose, children, footer, size = 'lg'}: ModalProps) {
   const t = useLibTranslation();
